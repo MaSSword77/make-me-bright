@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Панель менеджера — Салон красоты «Make Me Bright» (Ставрополь)</title>
+    <link rel="stylesheet" href="./fonts.css" />
+    <style>
+      :root {
+        --bg: #000000;
+        --surface: #0b0809;
+        --ink: #ffffff;
+        --ink-soft: rgba(255, 255, 255, 0.74);
+        --ink-muted: rgba(255, 255, 255, 0.46);
+        --accent: #e5989b;
+        --hairline: rgba(255, 255, 255, 0.12);
+        --font: "Manrope", "Inter", -apple-system, sans-serif;
+      }
+      * { box-sizing: border-box; }
+      [hidden] { display: none !important; }
+      body { margin: 0; font-family: var(--font); background: var(--bg); color: var(--ink); font-size: 14px; line-height: 1.5; }
+      .pin-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 20px; }
+      .pin-card { width: 100%; max-width: 380px; background: var(--surface); border: 1px solid var(--hairline); border-radius: 14px; padding: 32px; }
+      .pin-card h1 { margin: 0 0 6px; font-size: 22px; font-weight: 300; letter-spacing: 0.04em; text-transform: uppercase; }
+      .pin-card p { margin: 0 0 20px; color: var(--ink-muted); font-size: 13px; }
+      .input, select { width: 100%; padding: 10px 12px; background: #050405; border: 1px solid var(--hairline); color: var(--ink); border-radius: 8px; font: inherit; }
+      .input:focus, select:focus { outline: none; border-color: var(--accent); }
+      .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 18px; border-radius: 999px; border: 1px solid #fff; background: #fff; color: #000; font-size: 13px; font-weight: 500; cursor: pointer; text-decoration: none; }
+      .btn-ghost { background: transparent; color: #fff; border-color: var(--hairline); }
+      .btn-danger { background: transparent; color: #ff8e8e; border-color: rgba(255, 142, 142, 0.35); }
+      .err { color: #ff8e8e; margin-top: 10px; font-size: 13px; }
+      .admin-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 64px; }
+      .topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; padding-bottom: 20px; border-bottom: 1px solid var(--hairline); margin-bottom: 24px; }
+      .topbar h1 { margin: 0; font-size: 22px; font-weight: 300; text-transform: uppercase; letter-spacing: 0.04em; }
+      .tabs { display: flex; gap: 8px; margin-bottom: 24px; flex-wrap: wrap; }
+      .tab { padding: 9px 16px; border-radius: 999px; background: transparent; border: 1px solid var(--hairline); color: var(--ink-soft); font-size: 13px; cursor: pointer; }
+      .tab.is-active { background: #fff; border-color: #fff; color: #000; font-weight: 500; }
+      .panel { display: none; }
+      .panel.is-active { display: block; }
+      .card { background: var(--surface); border: 1px solid var(--hairline); border-radius: 12px; padding: 18px; margin-bottom: 14px; }
+      .card-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+      .grid-form { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 10px; align-items: end; }
+      .service-row { display: grid; grid-template-columns: 2fr 1fr 130px 110px auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--hairline); }
+      .muted { color: var(--ink-muted); font-size: 12px; }
+      @media (max-width: 760px) { .grid-form, .service-row { grid-template-columns: 1fr; } }
+    </style>
+  </head>
+  <body>
+    <section id="pinScreen" class="pin-screen">
+      <div class="pin-card">
+        <h1>Панель менеджера</h1>
+        <p>Make Me Bright · г. Ставрополь, ул. Спартака, 2</p>
+        <form id="pinForm">
+          <input id="pinInput" type="password" inputmode="numeric" class="input" placeholder="Введите PIN-код (1234)" required />
+          <div style="margin-top: 12px; display: flex; gap: 10px;">
+            <button type="submit" class="btn" style="flex: 1;">Войти</button>
+            <a href="./index.html" class="btn btn-ghost">На сайт</a>
+          </div>
+          <div id="pinErr" class="err" hidden>Неверный PIN-код</div>
+        </form>
+      </div>
+    </section>
+
+    <main id="adminApp" class="admin-wrap" hidden>
+      <div class="topbar">
+        <div>
+          <h1>Панель менеджера · Make Me Bright</h1>
+          <div class="muted">г. Ставрополь, ул. Спартака, 2 · синхронизация с api.php и localStorage</div>
+        </div>
+        <div style="display: flex; gap: 10px;">
+          <a href="./index.html" class="btn btn-ghost">Открыть сайт</a>
+          <button id="logoutBtn" type="button" class="btn btn-ghost">Выйти</button>
+        </div>
+      </div>
+
+      <div class="tabs">
+        <button type="button" class="tab is-active" data-tab="orders">Заявки</button>
+        <button type="button" class="tab" data-tab="menu">Прайс и услуги</button>
+        <button type="button" class="tab" data-tab="bot">Telegram-уведомления</button>
+      </div>
+
+      <section id="tab-orders" class="panel is-active">
+        <div id="ordersList"></div>
+      </section>
+
+      <section id="tab-menu" class="panel">
+        <div class="card">
+          <div style="margin-bottom: 12px; font-weight: 500;">Добавить услугу</div>
+          <form id="addServiceForm" class="grid-form">
+            <input id="newName" class="input" placeholder="Название услуги" required />
+            <select id="newCat"></select>
+            <input id="newPrice" type="number" min="0" class="input" placeholder="Цена (пусто = по запросу)" />
+            <button type="submit" class="btn">Добавить</button>
+          </form>
+        </div>
+        <div class="card">
+          <div id="menuEditor"></div>
+        </div>
+      </section>
+
+      <section id="tab-bot" class="panel">
+        <div class="card" style="max-width: 520px;">
+          <form id="botForm" style="display: flex; flex-direction: column; gap: 12px;">
+            <label>Bot Token <input id="botToken" class="input" placeholder="123456:ABC..." /></label>
+            <label>Chat ID <input id="botChatId" class="input" placeholder="123456789" /></label>
+            <button type="submit" class="btn">Сохранить настройки</button>
+            <div id="botSaved" class="muted" hidden>Сохранено</div>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <script src="./config.js"></script>
+    <script src="./admin.js"></script>
+  </body>
+</html>
