@@ -1578,3 +1578,72 @@ button {
   .stage-visual .obj-img { width: 100%; max-width: 310px; max-height: 220px; }
   .stage-bottom { flex-direction: column; align-items: stretch; gap: 14px; }
 }
+
+/* Larger Sculptural Centerpiece + Balanced Desktop Flanks */
+.stage-shell { gap: 10px; }
+.stage-visual {
+  position: relative;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  align-items: center;
+  gap: 24px;
+  margin: -18px 0;
+}
+.stage-visual .obj-img {
+  width: min(620px, 54vw);
+  height: clamp(320px, 46svh, 440px);
+  max-height: 46svh;
+  object-fit: contain;
+  transform: scale(1.22);
+  transform-origin: center 52%;
+  filter: brightness(1.06) contrast(1.12);
+  -webkit-mask-image: radial-gradient(ellipse 46% 45% at 50% 50%, #000 32%, rgba(0, 0, 0, 0.5) 62%, transparent 88%);
+  mask-image: radial-gradient(ellipse 46% 45% at 50% 50%, #000 32%, rgba(0, 0, 0, 0.5) 62%, transparent 88%);
+}
+.stage-flank {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  position: relative;
+  z-index: 5;
+}
+.stage-flank-left { align-items: flex-start; text-align: left; }
+.stage-flank-right { align-items: flex-end; text-align: right; }
+.stage-flank-label {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.stage-flank-val {
+  font-size: 20px;
+  font-weight: 300;
+  color: var(--ink);
+  line-height: 1.2;
+}
+.stage-flank-line {
+  width: 36px;
+  height: 1px;
+  background: var(--hairline-strong);
+  margin: 8px 0;
+}
+.stage-flank-item {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--ink-soft);
+  line-height: 1.5;
+}
+@media (max-width: 1080px) {
+  .stage-visual { grid-template-columns: 1fr; margin: -6px 0; }
+  .stage-flank { display: none; }
+}
+@media (max-width: 980px) {
+  .stage-visual .obj-img {
+    width: 100%;
+    height: auto;
+    max-width: 340px;
+    max-height: 250px;
+    transform: scale(1.14);
+  }
+}
