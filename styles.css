@@ -1583,10 +1583,9 @@ button {
 .stage-shell { gap: 10px; }
 .stage-visual {
   position: relative;
-  display: grid;
-  grid-template-columns: 220px minmax(0, 1fr) 220px;
+  display: flex;
   align-items: center;
-  gap: 24px;
+  justify-content: center;
   margin: -18px 0;
 }
 .stage-visual .obj-img {
